@@ -3,7 +3,12 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const TEST_DB = process.env.TEST_DATABASE_URL || require('dotenv').config() && process.env.TEST_DATABASE_URL;
+try {
+  require('dotenv').config();
+} catch {
+  // dotenv not installed yet; fall back to real environment variables only
+}
+const TEST_DB = process.env.TEST_DATABASE_URL;
 
 if (!TEST_DB) {
   test('API integration tests', { skip: 'TEST_DATABASE_URL is not set' }, () => {});
