@@ -1,4 +1,4 @@
-import { CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { SLOTS } from '../constants';
 
 const COLORS = ['#2563eb', '#16a34a', '#d97706', '#9333ea'];
@@ -26,7 +26,6 @@ export default function GlucoseChart({ readings }) {
           <YAxis domain={['dataMin - 10', 'dataMax + 10']} unit="" />
           <Tooltip />
           <Legend verticalAlign="top" />
-          <ReferenceLine y={180} stroke="#dc2626" strokeDasharray="4 4" />
           {SLOTS.map((s, i) => (
             <Line key={s.key} type="monotone" dataKey={s.key} name={s.short} stroke={COLORS[i]} connectNulls dot />
           ))}
